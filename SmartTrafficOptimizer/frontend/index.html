@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic Route Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="map-container">
+        <!-- Canvas for drawing the map (graph) -->
+        <canvas id="mapCanvas"></canvas>
+    </div>
+
+    <!-- Floating UI Panel reminiscent of Google Maps -->
+    <div class="control-panel">
+        <div class="header">
+            <h1>Route Optimizer</h1>
+            <p>Find the best path dynamically</p>
+        </div>
+        
+        <div class="search-container">
+            <div class="input-group">
+                <div class="icon-point source"></div>
+                <input type="text" id="source" placeholder="Choose starting point..." autocomplete="off">
+            </div>
+            
+            <div class="separator-line"></div>
+            
+            <div class="input-group">
+                <div class="icon-point dest"></div>
+                <input type="text" id="dest" placeholder="Choose destination..." autocomplete="off">
+            </div>
+
+            <!-- Suggestions dropdown will be injected here dynamically -->
+            <ul id="suggestions-list" class="suggestions hidden"></ul>
+        </div>
+
+        <div class="traffic-control">
+            <label for="traffic-slider">Live Traffic Delay Factor <span id="traffic-value">0</span></label>
+            <input type="range" id="traffic-slider" min="0" max="2000" step="50" value="0">
+            <div class="traffic-labels">
+                <span>Clear</span>
+                <span>Heavy</span>
+            </div>
+        </div>
+
+        <button id="find-route-btn">Get Directions</button>
+
+        <div id="result-box" class="result-box hidden">
+            <div class="result-header">
+                <h2 id="cost-display">Total Cost: 0</h2>
+                <span class="badge" id="traffic-badge">Optimal</span>
+            </div>
+            <p class="route-reason" id="reason-display"></p>
+            <div class="route-path" id="path-display">
+                <!-- Dynamically filled with path -->
+            </div>
+        </div>
+        
+        <div id="error-box" class="error-box hidden">
+            <p id="error-message">Error finding route.</p>
+        </div>
+        
+        <!-- Loading spinner -->
+        <div id="loading" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <span>Calculating optimal route...</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
